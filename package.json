@@ -1,0 +1,11 @@
+{
+  "name": "backend-course-2025-3",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lab #3 Node.js CLI (weather variant)",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "license": "ISC"
+}
