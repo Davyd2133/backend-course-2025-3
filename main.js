@@ -1,11 +1,9 @@
-// main.js — Частина 1 + Частина 2 (варіант 7)
 import { Command } from "commander";
 import fs from "fs";
 
 const program = new Command();
 
 program
-  // НЕ required, щоб вивести власний текст помилки з ТЗ
   .option("-i, --input <path>", "Input JSON file path")
   .option("-o, --output <path>", "Output file path")
   .option("-d, --display", "Display result in console")
@@ -18,11 +16,11 @@ const opt = program.opts();
 
 /* --- Частина 1: валідaція аргументів --- */
 if (!opt.input) {
-  console.error("Please, specify input file");       // точний текст з ТЗ
+  console.error("Please, specify input file");       
   process.exit(1);
 }
 if (!fs.existsSync(opt.input)) {
-  console.error("Cannot find input file");            // точний текст з ТЗ
+  console.error("Cannot find input file");            
   process.exit(1);
 }
 
@@ -59,9 +57,5 @@ const lines = result.map(r => {
 }).join("\n");
 
 // 5) Вивід згідно з Частиною 1:
-// - якщо немає -o і -d — нічого не друкуємо;
-// - якщо є -o — запис у файл (writeFileSync за вимогою);
-// - якщо є -d — друк у консоль;
-// - якщо обидва — і файл, і консоль.
 if (opt.output) fs.writeFileSync(opt.output, lines);  // writeFileSync
 if (opt.display) console.log(lines);
